@@ -257,7 +257,7 @@ function modeTabs(s, m){ if (typeof EG === 'undefined' || !EG[s.id]) return '';
   const t = [['lvl', '', 'Leveln', '1–60'], ['pve', '/pve', 'PvE', 'Stufe 60'], ['pvp', '/pvp', 'PvP', 'Stufe 60']];
   return '<nav class="mtabs" aria-label="Ansicht wählen">' + t.map(x => '<a href="#' + s.id + x[1] + '"' + (x[0] === m ? ' aria-current="page"' : '') + '><b>' + x[2] + '</b><small>' + x[3] + '</small></a>').join('') + '</nav>'; }
 function egHead(s, m){ const sib = D.specs.filter(x => x.klasse === s.klasse), e = EG[s.id];
-  return '<div class="thead"><div><div class="kick" style="color:' + KF[s.klasse] + '">' + esc(s.klasse) + ' · ' + esc(e[m].kurz) + '</div><h1>' + esc(s.titel) + ' ' + (m === 'pve' ? 'PvE' : 'PvP') + ' in WoW Forever</h1></div><div class="akt">' + ic('star', ' width="22" height="22" stroke="#e8c170"') + '<div><b>Stand der Angaben</b><span>' + esc(e.stand) + '</span></div></div></div>'
+  return '<div class="thead"><div><div class="kick" style="color:' + KF[s.klasse] + '">' + esc(s.klasse) + ' · ' + esc(e[m].kurz) + '</div><h1>' + esc(s.titel) + ' ' + (m === 'pve' ? 'PvE' : 'PvP') + ' in WoW Forever</h1></div><div class="akt">' + ic('star', ' width="22" height="22" stroke="#e8c170"') + '<div><b>Stand der Angaben</b><span>' + esc(e[m].stand || e.stand) + '</span></div></div></div>'
   + '<div class="spec" role="group" aria-label="Talentweg wählen">' + sib.map(x => '<a href="#' + x.id + (EG[x.id] ? '/' + m : '') + '" aria-current="' + (x.id === s.id) + '">' + esc(x.titel) + '</a>').join('') + '</div>' + modeTabs(s, m); }
 function egPts(s, m){ return EG[s.id][m].pts; }
 function egTree(s, p, a){ return '<div class="calc"><div class="trees">' + s.trees.map((t, ti) => { const n = p[ti].reduce((a, b) => a + b, 0);
